@@ -8,6 +8,8 @@ TagManager:
   - CollictableRoll
   - Horas
   - Minutos
+  - Dead
+  - Esfera
   layers:
   - Default
   - TransparentFX

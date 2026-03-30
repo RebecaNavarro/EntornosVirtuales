@@ -4,7 +4,6 @@ public class Esfera : MonoBehaviour
 {
     public Rigidbody rb;
     public float velocidad = 10.0f;
-    public int contador = 0;
 
     void Start()
     {
@@ -33,23 +32,13 @@ public class Esfera : MonoBehaviour
         transform.Rotate(0, movimientoHorizontal * velocidad * Time.deltaTime, 0);
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        //solo detecta cuando entramos en la zona
-        {
-            contador++;
-            Debug.Log("Trigger Collectible");
-            Debug.Log("Contador: " + contador);
-            Destroy(other.gameObject);
-        }
-    }
+ 
 
     private void OnCollisionEnter(Collision collision)
     {
         //detecta cuando chocamos con el obstaculo
-        if (collision.gameObject.CompareTag("Collectible"))
+        if (collision.gameObject.CompareTag("Dead"))
         {
-            Debug.Log("Collision collectible");
             Destroy(collision.gameObject);
         }
     }
